@@ -42,8 +42,8 @@ import org.firstinspires.ftc.teamcode.roadrunner.MecanumDrive;
 import org.firstinspires.ftc.teamcode.roadrunner.ThreeDeadWheelLocalizer;
 
 /**
- * This is our basic TeleOp - just a way for the four wheels on the robot to move in all directions.
- * It is not meant to have any attachments move or even link to odometers - just a basic TeleOp.
+ * This is our testing TeleOp - where we test out attachments and additional things beyond
+ * just the basic chassis movement capabilities. It, too, has field centric capabilities.
  */
 
 @TeleOp(name="testTele", group="teles")
@@ -83,14 +83,11 @@ public class testTele extends LinearOpMode {
             double turnComponent = gamepad1.right_stick_x;
             boolean rotateForward = gamepad2.a;
             boolean rotateBackward = gamepad2.b;
-
             boolean slowFront = gamepad2.dpad_up;
             boolean slowBack = gamepad2.dpad_down;
             boolean slowLeft = gamepad2.dpad_left;
             boolean slowRight = gamepad2.dpad_right;
-
-            boolean conveyorOn = true;
-            boolean switchConveyorState = gamepad2.x;
+            boolean outtake = gamepad2.left_bumper || gamepad2.right_bumper;
 
             double SPEED_MULTIPLIER = 0.7;
 
@@ -144,16 +141,13 @@ public class testTele extends LinearOpMode {
                 robot.leftRoller.setPower(0);
             }
 
-            if (conveyorOn){
-                robot.rightConveyor.setPower(1);
-                robot.leftConveyor.setPower(1);
+            if (outtake){
+                robot.outtake.setPower(1);
             }else{
-                robot.rightConveyor.setPower(0);
-                robot.leftConveyor.setPower(0);
+                robot.outtake.setPower(0);
             }
-            if (switchConveyorState){
-                conveyorOn = !conveyorOn;
-            }
+
+
 
 
             robot.leftFrontDrive.setPower(fl);

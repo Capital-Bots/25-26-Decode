@@ -64,8 +64,7 @@ public class testHardware {
     public DcMotor rightBackDrive   = null;
     public DcMotor leftRoller       = null;
     public DcMotor rightRoller      = null;
-    public CRServo leftConveyor     = null;
-    public CRServo rightConveyor     = null;
+    public DcMotor outtake          = null;
 
 
     public testHardware() {
@@ -86,9 +85,7 @@ public class testHardware {
         rightBackDrive = hwMap.get(DcMotor.class, "rightBack");
         leftRoller = hwMap.get(DcMotor.class, "leftRoller");
         rightRoller = hwMap.get(DcMotor.class, "rightRoller");
-        leftConveyor = hwMap.get(CRServo.class, "leftConveyor");
-        rightConveyor = hwMap.get(CRServo.class, "rightConveyor");
-
+        outtake = hwMap.get(DcMotor.class, "outtake");
 
         leftFrontDrive.setDirection(DcMotor.Direction.REVERSE);
         leftBackDrive.setDirection(DcMotor.Direction.REVERSE);
@@ -96,7 +93,7 @@ public class testHardware {
         rightBackDrive.setDirection(DcMotor.Direction.FORWARD);
         leftRoller.setDirection(DcMotor.Direction.REVERSE);
         rightRoller.setDirection(DcMotor.Direction.FORWARD);
-        leftConveyor.setDirection(CRServo.Direction.REVERSE);
+        outtake.setDirection(DcMotorSimple.Direction.REVERSE);
 
 
         leftFrontDrive.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);

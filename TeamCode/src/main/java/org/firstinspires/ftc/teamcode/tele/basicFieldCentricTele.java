@@ -43,7 +43,8 @@ import org.firstinspires.ftc.teamcode.roadrunner.ThreeDeadWheelLocalizer;
 
 /**
  * This is our basic TeleOp - just a way for the four wheels on the robot to move in all directions.
- * It is not meant to have any attachments move or even link to odometers - just a basic TeleOp.
+ * It is not meant to have any attachments move - just a basic TeleOp. It does, however, implement
+ * a field centric drive control based off of Roadrunner.
  */
 
 @TeleOp(name="basicFieldCentricTele", group="teles")
