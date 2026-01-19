@@ -104,6 +104,8 @@ public class basicFieldCentricTele extends LinearOpMode {
 
             localizer.update();
 
+            if (isResetRequested){}
+
             //Slow Movements - DPAD
 
             if (slowFront){
@@ -135,6 +137,8 @@ public class basicFieldCentricTele extends LinearOpMode {
             robot.rightFrontDrive.setPower(fr);
             robot.leftBackDrive.setPower(bl);
             robot.rightBackDrive.setPower(br);
+
+            if (isResetRequested) localizer.setPose(new Pose2d(new Vector2d(0,0), 0));
 
             telemetry.addData("Status", "Run Time: " + runtime.toString());
             telemetry.addData("Heading: ", robotHeading);

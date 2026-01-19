@@ -60,17 +60,17 @@ public final class MecanumDrive {
         public RevHubOrientationOnRobot.LogoFacingDirection logoFacingDirection =
                 RevHubOrientationOnRobot.LogoFacingDirection.UP;
         public RevHubOrientationOnRobot.UsbFacingDirection usbFacingDirection =
-                RevHubOrientationOnRobot.UsbFacingDirection.RIGHT;
+                RevHubOrientationOnRobot.UsbFacingDirection.LEFT;
 
         // drive model parameters
-        public double inPerTick = 0.00296182028538373;
-        public double lateralInPerTick = 0.0012687461666835446;
-        public double trackWidthTicks = 3284.0214533137714;
+        public double inPerTick = 0.002964060763;
+        public double lateralInPerTick = 0.0017360953891061314;
+        public double trackWidthTicks = 4034.2157744639617;
 
         // feedforward parameters (in tick units)
-        public double kS = 1.2904195201137925;
-        public double kV = 0.00041316190618309763;
-        public double kA = 0.0000750;
+        public double kS = 1.8459669206274465;
+        public double kV = 0.00041274854040608105;
+        public double kA = 0.0001075;
 
         // path profile parameters (in inches)
         public double maxWheelVel = 50;
@@ -103,9 +103,21 @@ public final class MecanumDrive {
                     kinematics.new WheelVelConstraint(PARAMS.maxWheelVel),
                     new AngularVelConstraint(PARAMS.maxAngVel)
             ));
+    public final VelConstraint slowVelConstraint =
+            new MinVelConstraint(Arrays.asList(
+                    kinematics.new WheelVelConstraint(PARAMS.maxWheelVel * 0.45),
+                    new AngularVelConstraint(PARAMS.maxAngVel)
+            ));
     public final AccelConstraint defaultAccelConstraint =
             new ProfileAccelConstraint(PARAMS.minProfileAccel, PARAMS.maxProfileAccel);
-
+    public final AccelConstraint slowAccelConstraint =
+            new ProfileAccelConstraint(
+                    -1.5, 1.5
+            );
+    public final AccelConstraint superSlowAccelConstraint =
+            new ProfileAccelConstraint(
+                    -1, 1
+            );
     public final DcMotorEx leftFront, leftBack, rightBack, rightFront;
 
     public final VoltageSensor voltageSensor;
@@ -139,6 +151,9 @@ public final class MecanumDrive {
 
             // TODO: reverse encoders if needed
             //   leftFront.setDirection(DcMotorSimple.Direction.REVERSE);
+            leftFront.setDirection(DcMotorSimple.Direction.REVERSE);
+            leftBack.setDirection(DcMotorSimple.Direction.REVERSE);
+
 
             this.pose = pose;
         }

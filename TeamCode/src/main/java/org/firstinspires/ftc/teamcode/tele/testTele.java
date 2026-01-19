@@ -65,8 +65,17 @@ public class testTele extends LinearOpMode {
         robot.init(hardwareMap);
         waitForStart();
         runtime.reset();
+        boolean lastButtonRotate = false;
+        boolean toggleRotate = false;
+        double SHOOTER_POWER = 0.85;
+        double ROLLER_POWER = 0.85;
+        boolean lastButtonLetGo = false;
+        boolean toggleLetGo = false;
+        double SPEED_MULTIPLIER = 0.9;
 
         while (opModeIsActive()) {
+
+//            // Field Centric Drive
             Vector2d input = new Vector2d(
                     gamepad1.left_stick_x,
                     gamepad1.left_stick_y
@@ -81,15 +90,15 @@ public class testTele extends LinearOpMode {
             double finalX = inputMagnitude * Math.cos(inputHeading);
             double finalY = inputMagnitude * Math.sin(inputHeading);
             double turnComponent = gamepad1.right_stick_x;
-            boolean rotateForward = gamepad2.a;
-            boolean rotateBackward = gamepad2.b;
-            boolean slowFront = gamepad2.dpad_up;
-            boolean slowBack = gamepad2.dpad_down;
-            boolean slowLeft = gamepad2.dpad_left;
-            boolean slowRight = gamepad2.dpad_right;
-            boolean outtake = gamepad2.left_bumper || gamepad2.right_bumper;
-
-            double SPEED_MULTIPLIER = 0.7;
+            boolean rotateForward = gamepad2.left_bumper;
+            boolean rotateBackward = gamepad2.right_bumper;
+            boolean slowFront = gamepad2.dpad_up || gamepad1.dpad_up;
+            boolean slowBack = gamepad2.dpad_down || gamepad1.dpad_down;
+            boolean slowLeft = gamepad2.dpad_left || gamepad1.dpad_left;
+            boolean slowRight = gamepad2.dpad_right || gamepad1.dpad_right;
+            boolean outtake = gamepad2.a;
+            boolean letGo = gamepad2.x;
+            boolean changeSpeed = gamepad1.a;
 
 
             double normalizingFactor = Math.max(Math.abs(finalY)
@@ -103,7 +112,6 @@ public class testTele extends LinearOpMode {
             localizer.update();
 
             //Slow Movements - DPAD
-
             if (slowFront){
                 fl = 0.35;
                 fr = 0.35;
@@ -128,27 +136,44 @@ public class testTele extends LinearOpMode {
                 bl = -1*0.5;
                 br = 0.5;
             }
-            if (isResetRequested) robotHeading = 0;
+
+            if (changeSpeed) SPEED_MULTIPLIER = 0.9 - ((SPEED_MULTIPLIER == 0.9) ? 0.5: -1 * 0.5);
 
             if (rotateForward){
-                robot.rightRoller.setPower(1);
-                robot.leftRoller.setPower(1);
+                robot.roller.setPower(ROLLER_POWER);
             }else if (rotateBackward){
-                robot.rightRoller.setPower(-1);
-                robot.leftRoller.setPower(-1);
+                robot.roller.setPower(-1 * ROLLER_POWER);
             }else{
-                robot.rightRoller.setPower(0);
-                robot.leftRoller.setPower(0);
+                robot.roller.setPower(0);
             }
 
-            if (outtake){
-                robot.outtake.setPower(1);
-            }else{
-                robot.outtake.setPower(0);
-            }
+            if (outtake && !lastButtonRotate) {
+                if (toggleRotate){
+                    robot.outtakeLeft.setPower(0);
+                    robot.outtakeRight.setPower(0);
+                    toggleRotate = false;
+                }
+                else{
+                    robot.outtakeLeft.setPower(SHOOTER_POWER);
+                    robot.outtakeRight.setPower(SHOOTER_POWER);
+                    toggleRotate = true;
+                }
+                lastButtonRotate = true;
+            }if (!outtake) lastButtonRotate = false;
 
+            if (letGo && !lastButtonLetGo) {
+                if (toggleLetGo){
+                    robot.barrier.setPosition(-0.2);
+                    toggleLetGo = false;
+                }
+                else{
+                    robot.barrier.setPosition(0.40);
+                    toggleLetGo = true;
+                }
+                lastButtonLetGo = true;
+            }if (!letGo) lastButtonLetGo = false;
 
-
+            if (isResetRequested) localizer.setPose(new Pose2d(new Vector2d(0,0), 0));
 
             robot.leftFrontDrive.setPower(fl);
             robot.rightFrontDrive.setPower(fr);

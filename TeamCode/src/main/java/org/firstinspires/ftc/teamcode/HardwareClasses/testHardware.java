@@ -62,9 +62,11 @@ public class testHardware {
     public DcMotor rightFrontDrive  = null;
     public DcMotor leftBackDrive    = null;
     public DcMotor rightBackDrive   = null;
-    public DcMotor leftRoller       = null;
-    public DcMotor rightRoller      = null;
-    public DcMotor outtake          = null;
+    public DcMotor roller           = null;
+    public DcMotor outtakeLeft      = null;
+    public DcMotor outtakeRight     = null;
+    public Servo barrier            = null;
+
 
 
     public testHardware() {
@@ -78,30 +80,28 @@ public class testHardware {
      */
     public void init(HardwareMap aMap)    {
         hwMap = aMap;
-
+//
         leftFrontDrive  = hwMap.get(DcMotor.class, "leftFront");
         leftBackDrive  = hwMap.get(DcMotor.class, "leftBack");
         rightFrontDrive = hwMap.get(DcMotor.class, "rightFront");
         rightBackDrive = hwMap.get(DcMotor.class, "rightBack");
-        leftRoller = hwMap.get(DcMotor.class, "leftRoller");
-        rightRoller = hwMap.get(DcMotor.class, "rightRoller");
-        outtake = hwMap.get(DcMotor.class, "outtake");
-
+        roller = hwMap.get(DcMotor.class, "roller");
+        outtakeLeft = hwMap.get(DcMotor.class, "outtakeLeft");
+        outtakeRight = hwMap.get(DcMotor.class, "outtakeRight");
+         barrier = hwMap.get(Servo.class, "barrier");
+//
         leftFrontDrive.setDirection(DcMotor.Direction.REVERSE);
         leftBackDrive.setDirection(DcMotor.Direction.REVERSE);
         rightFrontDrive.setDirection(DcMotor.Direction.FORWARD);
         rightBackDrive.setDirection(DcMotor.Direction.FORWARD);
-        leftRoller.setDirection(DcMotor.Direction.REVERSE);
-        rightRoller.setDirection(DcMotor.Direction.FORWARD);
-        outtake.setDirection(DcMotorSimple.Direction.REVERSE);
-
-
-        leftFrontDrive.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
-        leftBackDrive.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
-        rightFrontDrive.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
-        rightBackDrive.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
-        leftRoller.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
-        rightRoller.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
+        roller.setDirection(DcMotor.Direction.FORWARD);
+        outtakeLeft.setDirection(DcMotorSimple.Direction.REVERSE);
+//
+//        leftFrontDrive.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
+//        leftBackDrive.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
+//        rightFrontDrive.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
+//        rightBackDrive.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
+        roller.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
 
 
     }

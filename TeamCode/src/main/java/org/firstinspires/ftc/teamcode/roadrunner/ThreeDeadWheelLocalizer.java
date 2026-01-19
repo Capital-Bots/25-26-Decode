@@ -22,9 +22,9 @@ import org.firstinspires.ftc.teamcode.roadrunner.messages.ThreeDeadWheelInputsMe
 @Config
 public final class ThreeDeadWheelLocalizer implements Localizer {
     public static class Params {
-        public double par0YTicks = 1712.8310015078987; // y position of the first parallel encoder (in tick units)
-        public double par1YTicks = -1*1850.2672310160117; // y position of the second parallel encoder (in tick units)
-        public double perpXTicks = -1*1295.084263929089; // x position of the perpendicular encoder (in tick units)
+        public double par0YTicks = -1 * 2351.7331932042707; // y position of the first parallel encoder (in tick units)
+        public double par1YTicks = 2488.7655541712306; // y position of the second parallel encoder (in tick units)
+        public double perpXTicks = -1*1355.1034695986757; // x position of the perpendicular encoder (in tick units)
     }
 
     public static Params PARAMS = new Params();
@@ -43,9 +43,9 @@ public final class ThreeDeadWheelLocalizer implements Localizer {
         //   see https://ftc-docs.firstinspires.org/en/latest/hardware_and_software_configuration/configuring/index.html
         par0 = new OverflowEncoder(new RawEncoder(hardwareMap.get(DcMotorEx.class, "leftFront")));
         par1 = new OverflowEncoder(new RawEncoder(hardwareMap.get(DcMotorEx.class, "rightBack")));
-        perp = new OverflowEncoder(new RawEncoder(hardwareMap.get(DcMotorEx.class, "rightFront")));
+        perp = new OverflowEncoder(new RawEncoder(hardwareMap.get(DcMotorEx.class, "leftBack")));
 
-        par0.setDirection(DcMotorSimple.Direction.REVERSE);
+        par1.setDirection(DcMotorSimple.Direction.REVERSE);
         perp.setDirection(DcMotorSimple.Direction.REVERSE);
 
         this.inPerTick = inPerTick;
@@ -56,7 +56,7 @@ public final class ThreeDeadWheelLocalizer implements Localizer {
     }
 
     @Override
-    public void setPose(Pose2d pose) {
+    public void  setPose(Pose2d pose) {
         this.pose = pose;
     }
 
